@@ -6,6 +6,7 @@ type LoginToGameServerRequest struct {
 }
 
 type LoginToGameServerResponse struct {
+	Code int    `json:"code"`
 	Uid  int64  `json:"uid"`
 	Name string `json:"name"`
 }

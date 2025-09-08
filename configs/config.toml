@@ -3,6 +3,9 @@
 debug = true
 heartbeat = 30
 
+[config]
+addr = "./config"
+
 #WEB服务器设置
 [webserver]
 addr = "0.0.0.0:8060"                         #监听地址

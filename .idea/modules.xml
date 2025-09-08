@@ -3,6 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/bro.iml" filepath="$PROJECT_DIR$/.idea/bro.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../nano/.idea/nano.iml" filepath="$PROJECT_DIR$/../nano/.idea/nano.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../nanoserver/.idea/nanoserver.iml" filepath="$PROJECT_DIR$/../nanoserver/.idea/nanoserver.iml" />
     </modules>
   </component>
 </project>

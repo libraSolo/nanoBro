@@ -34,7 +34,8 @@ func Startup() {
 	logger.Info("game service starup")
 
 	comps := &component.Components{}
-	comps.Register(playerManager)
+	comps.Register(playerManager, component.WithName("Manager"))
+	comps.Register(matchManager, component.WithName("Match"))
 
 	// 加密管道
 	//c := newCrypto()

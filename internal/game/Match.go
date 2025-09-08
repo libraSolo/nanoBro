@@ -11,6 +11,8 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
+var matchManager = NewMatch()
+
 type Match struct {
 	component.Base
 	matchingPlayers []*Player    // 正在匹配的玩家

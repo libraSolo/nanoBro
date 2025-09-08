@@ -37,12 +37,15 @@
     });
 
     var onMessage = function (msg) {
+        console.log(msg);
         v.messages.push(msg)
     };
 
     var join = function (data) {
         console.log(data);
         if(data.code === 0) {
+            console.log(2);
+            console.log(data);
             v.messages.push({name:'system', content:data.result});
             starx.on('onMessage', onMessage)
         }
@@ -58,7 +61,7 @@
         v.messages.push({name:'system', content: "members: "+data.members});
     };
 
-    starx.init({host: '127.0.0.1', port: 8070, path: '/nano'}, function () {
+    starx.init({host: '0.0.0.0', port: 8070, path: '/nano'}, function () {
         console.log("initialized");
         starx.on("onNewUser", onNewUser);
         starx.on("onMembers", onMembers);

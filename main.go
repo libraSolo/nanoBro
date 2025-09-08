@@ -3,6 +3,7 @@ package main
 import (
 	"bro/internal/game"
 	"bro/internal/web"
+	"bro/pkg/config"
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
 	"github.com/urfave/cli"
@@ -61,6 +62,9 @@ func serve(c *cli.Context) error {
 		// 设置日志输出
 		log.SetOutput(file)
 	}
+
+	// 读取配置文件
+	config.InitLoadCfg(viper.GetString("config.addr"))
 
 	wg := sync.WaitGroup{}
 	wg.Add(2)

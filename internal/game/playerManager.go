@@ -26,7 +26,16 @@ func NewManager() *Manager {
 
 func (m *Manager) AfterInit() {
 	session.Lifetime.OnClosed(func(s *session.Session) {
+		player, err := playerWithSession(s)
+
+		if err != nil {
+			log.Errorf("session close %s", err)
+			return
+		}
+		log.Infof("玩家ID：%d 离开游戏", player.uid)
 		m.group.Leave(s)
+		m.offline(player.uid)
+
 	})
 }
 
@@ -64,6 +73,7 @@ func (m *Manager) Login(s *session.Session, req *protocol.LoginToGameServerReque
 	m.group.Add(s)
 
 	res := &protocol.LoginToGameServerResponse{
+		Code: 0,
 		Uid:  s.UID(),
 		Name: req.Name,
 	}
